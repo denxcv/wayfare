@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayfare – Flights across Europe and beyond</title>
+<meta name="description" content="Search flights, pick your fare, and get a boarding pass in seconds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#top">Wayfare</a>
+  <nav><a href="#destinations">Destinations</a><a href="#trips">My trips <span id="trip-count">0</span></a></nav>
+  <div class="tools"><select id="cur" aria-label="Currency"><option>EUR</option><option>USD</option><option>GBP</option></select><button class="icon" id="theme" type="button" aria-label="Toggle dark mode">◐</button></div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+  <h1>Where to next?</h1>
+  <p class="lede">Compare flights, choose a fare, and carry your boarding pass in your pocket.</p>
+
+  <form id="search" class="ticket search" novalidate>
+    <div class="fields">
+      <fieldset class="trip-type">
+        <legend class="sr">Trip type</legend>
+        <label><input type="radio" name="trip" value="return" checked> Return</label>
+        <label><input type="radio" name="trip" value="oneway"> One way</label>
+      </fieldset>
+      <label class="f from">From<input id="from" list="cities" placeholder="City or airport code" autocomplete="off" required></label>
+      <button type="button" id="swap" class="swap" aria-label="Swap origin and destination">⇄</button>
+      <label class="f to">To<input id="to" list="cities" placeholder="City or airport code" autocomplete="off" required></label>
+      <label class="f">Depart<input id="date" type="date" required></label>
+      <label class="f">Return<input id="ret" type="date"></label>
+      <label class="f">Travellers<input id="pax" type="number" min="1" max="6" value="1"></label>
+    </div>
+    <div class="stub"><button class="btn" type="submit">Search flights</button><p id="form-error" class="error" role="alert"></p></div>
+    <datalist id="cities"></datalist>
+  </form>
+</section>
+
+<main>
+  <section id="results" hidden>
+    <div class="banner" id="res-banner"></div>
+    <div class="head">
+      <div><h2 id="res-title"></h2><p id="res-sub" class="muted"></p></div>
+      <div class="sort" role="group" aria-label="Sort flights">
+        <button data-sort="price" class="on">Cheapest</button><button data-sort="time">Fastest</button><button data-sort="dep">Earliest</button>
+      </div>
+    </div>
+    <div id="strip" class="strip" aria-label="Prices on nearby dates"></div>
+    <div class="filters"><label><input type="checkbox" id="f-direct"> Direct flights only</label><label>Max price <input type="range" id="f-max" min="0" max="100" value="100"><output id="f-out"></output></label></div>
+    <div id="list"></div>
+  </section>
+
+  <section id="destinations">
+    <h2>43 cities, 42 countries. Pick one and we’ll fill in the rest</h2>
+    <div class="chips" id="chips"></div>
+    <div class="dest-grid" id="dest-grid"></div>
+  </section>
+
+  <section id="trips">
+    <h2>My trips</h2>
+    <div id="trip-list"></div>
+  </section>
+</main>
+
+<footer>Wayfare is a demo project. Flights, prices and payments are simulated, and nothing here is a real booking. City photos come from Wikipedia and Wikimedia Commons, each under its own open licence.</footer>
+
+<dialog id="book"><form method="dialog" id="book-form"></form></dialog>
+<dialog id="pass"><div id="pass-body"></div></dialog>
+<script src="js/data.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
